@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>انزل تحت وتعرف من انا 😊</title>
+<style>
+  :root{
+    --ink:#0c1024;
+    --ink2:#151a36;
+    --cyan:#4fd8c9;
+    --amber:#ffb648;
+    --violet:#7c8bff;
+    --line:rgba(79,216,201,.16);
+    --text:#e7ecff;
+    --muted:#8b93b8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{ height:100%; }
+  body{
+    font-family:'IBM Plex Sans Arabic', sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(124,139,255,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(79,216,201,.14), transparent 60%),
+      var(--ink);
+    background-attachment:fixed;
+    min-height:100%;
+    overflow-x:hidden;
+  }
+
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; opacity:.35;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 80%);
+  }
+
+  header{
+    position:relative; z-index:2;
+    max-width:1100px; margin:0 auto;
+    padding:38px 24px 10px;
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:.25em;
+    color:var(--cyan); text-transform:uppercase;
+    opacity:0; animation:fadeUp .7s .1s ease forwards;
+  }
+  h1{
+    font-family:'Tajawal', sans-serif;
+    font-weight:900;
+    font-size:clamp(30px,5vw,46px);
+    margin-top:10px;
+    background:linear-gradient(90deg, var(--text), var(--cyan) 60%, var(--violet));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0; animation:fadeUp .7s .22s ease forwards;
+  }
+  .lead{
+    color:var(--muted); max-width:560px; margin:12px auto 0;
+    font-size:15px; line-height:1.9;
+    opacity:0; animation:fadeUp .7s .34s ease forwards;
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  main{
+    position:relative; z-index:2;
+    max-width:1100px; margin:34px auto 60px;
+    padding:0 24px;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:22px;
+  }
+  @media(max-width:860px){ main{ grid-template-columns:1fr; } }
+
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:28px;
+    backdrop-filter:blur(6px);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.6);
+    opacity:0; animation:fadeUp .7s .45s ease forwards;
+  }
+
+  .field{ margin-bottom:22px; }
+  .field:last-child{ margin-bottom:0; }
+  .field-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:8px;
+  }
+  .field-label{ font-size:14.5px; font-weight:600; color:var(--text); }
+  .field-value{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700; font-size:15px; color:var(--cyan);
+    min-width:52px; text-align:left;
+  }
+
+  input[type="range"]{
+    -webkit-appearance:none; width:100%; height:6px; border-radius:6px;
+    background:rgba(255,255,255,.09); outline:none; cursor:pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:18px; height:18px; border-radius:50%;
+    background:var(--cyan); box-shadow:0 0 0 4px rgba(79,216,201,.18);
+    cursor:pointer; transition:transform .15s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover{ transform:scale(1.15); }
+  input[type="range"]::-moz-range-thumb{
+    width:18px; height:18px; border-radius:50%; border:none;
+    background:var(--cyan); box-shadow:0 0 0 4px rgba(79,216,201,.18);
+  }
+
+  .divider{
+    height:1px; background:rgba(255,255,255,.08); margin:24px 0;
+  }
+
+  .weights-title{
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; color:var(--muted); margin-bottom:14px;
+  }
+  .weights-title .dot{ width:6px; height:6px; border-radius:50%; background:var(--amber); }
+
+  .weight-row{
+    display:flex; align-items:center; gap:12px; margin-bottom:14px;
+  }
+  .weight-row label{ flex:0 0 90px; font-size:13.5px; color:var(--text); }
+  .weight-row input[type="range"]{ flex:1; }
+  .weight-row .val{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--amber);
+    flex:0 0 40px; text-align:left;
+  }
+
+  .sum-note{
+    font-size:12.5px; margin-top:6px;
+    font-family:'JetBrains Mono', monospace;
+    color:var(--muted);
+    transition:color .2s ease;
+  }
+  .sum-note.bad{ color:#ff8080; }
+  .sum-note.good{ color:var(--cyan); }
+
+  .presets{
+    display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;
+  }
+  .preset-btn{
+    font-family:'IBM Plex Sans Arabic', sans-serif;
+    font-size:12.5px; color:var(--text);
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    padding:7px 13px; border-radius:999px; cursor:pointer;
+    transition:all .15s ease;
+  }
+  .preset-btn:hover{ background:rgba(79,216,201,.14); border-color:var(--cyan); }
+
+  .disclaimer{
+  }
+
+  .result-card{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    animation-delay:.55s;
+  }
+
+  .gauge-wrap{ position:relative; width:230px; height:230px; }
+  svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .track{ fill:none; stroke:rgba(255,255,255,.07); stroke-width:14; }
+  .progress{
+    fill:none; stroke:url(#gaugeGradient); stroke-width:14; stroke-linecap:round;
+    stroke-dasharray:628; stroke-dashoffset:628;
+    transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);
+    filter:drop-shadow(0 0 10px rgba(79,216,201,.45));
+  }
+
+  .gauge-center{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .score-num{
+    font-family:'JetBrains Mono', monospace; font-weight:700;
+    font-size:44px; color:var(--text);
+    letter-spacing:-1px;
+  }
+  .score-sub{ font-size:12px; color:var(--muted); margin-top:4px; }
+
+  .breakdown{ width:100%; margin-top:26px; text-align:right; }
+  .bd-row{ margin-bottom:14px; }
+  .bd-top{ display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px; color:var(--muted); }
+  .bd-top span.name{ color:var(--text); font-weight:600; }
+  .bd-bar{ height:8px; border-radius:8px; background:rgba(255,255,255,.07); overflow:hidden; }
+  .bd-fill{
+    height:100%; border-radius:8px; width:0%;
+    transition:width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .bd-fill.c1{ background:linear-gradient(90deg,var(--violet),#a5b0ff); }
+  .bd-fill.c2{ background:linear-gradient(90deg,var(--cyan),#8ff0e4); }
+  .bd-fill.c3{ background:linear-gradient(90deg,var(--amber),#ffd08a); }
+
+  footer{
+    position:relative; z-index:2;
+    text-align:center; padding-bottom:30px;
+    font-size:12px; color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header>
+  <div class="eyebrow">حاسبة </div>
+  <h1>احسب نسبتك الموزونة</h1>
+  <p class="lead">أدخل درجاتك في الثانوية والقدرات والتحصيلي، .</p>
+</header>
+
+<main>
+  <section class="card" id="inputsCard">
+    <div class="field">
+      <div class="field-top">
+        <span class="field-label">نسبة الثانوية العامة</span>
+        <span class="field-value" id="valThanawiya">90.0%</span>
+      </div>
+      <input type="range" id="thanawiya" min="50" max="100" step="0.1" value="90">
+    </div>
+
+    <div class="field">
+      <div class="field-top">
+        <span class="field-label">نسبة اختبار القدرات</span>
+        <span class="field-value" id="valQudurat">85.0%</span>
+      </div>
+      <input type="range" id="qudurat" min="30" max="100" step="0.1" value="85">
+    </div>
+
+    <div class="field">
+      <div class="field-top">
+        <span class="field-label">نسبة الاختبار التحصيلي</span>
+        <span class="field-value" id="valTahsili">85.0%</span>
+      </div>
+      <input type="range" id="tahsili" min="30" max="100" step="0.1" value="85">
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="weights-title"><span class="dot"></span> أوزان النسبة الموزونة</div>
+
+    <div class="weight-row">
+      <label>الثانوية</label>
+      <input type="range" id="wThanawiya" min="0" max="100" step="5" value="30">
+      <span class="val" id="wValThanawiya">30%</span>
+    </div>
+    <div class="weight-row">
+      <label>القدرات</label>
+      <input type="range" id="wQudurat" min="0" max="100" step="5" value="30">
+      <span class="val" id="wValQudurat">30%</span>
+    </div>
+    <div class="weight-row">
+      <label>التحصيلي</label>
+      <input type="range" id="wTahsili" min="0" max="100" step="5" value="40">
+      <span class="val" id="wValTahsili">40%</span>
+    </div>
+
+    <div class="sum-note good" id="sumNote">مجموع الأوزان: 100% ✓</div>
+
+    <div class="presets">
+      <button class="preset-btn" data-w="30,30,40">30 / 30 / 40</button>
+      <button class="preset-btn" data-w="40,30,30">40 / 30 / 30</button>
+      <button class="preset-btn" data-w="30,40,30">30 / 40 / 30</button>
+      <button class="preset-btn" data-w="20,40,40">20 / 40 / 40</button>
+    </div>
+
+    <p class="disclaimer">انا خالد والبرمجه هوايتي اتمنى نال على اعجابك الموقع وانا اتعلم البرمجه للمتعه.</p>
+  </section>
+
+  <section class="card result-card" id="resultCard">
+    <div class="gauge-wrap">
+      <svg viewBox="0 0 220 220">
+        <defs>
+          <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7c8bff"/>
+            <stop offset="55%" stop-color="#4fd8c9"/>
+            <stop offset="100%" stop-color="#ffb648"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="110" cy="110" r="100"></circle>
+        <circle class="progress" id="progressCircle" cx="110" cy="110" r="100"></circle>
+      </svg>
+      <div class="gauge-center">
+        <div class="score-num" id="scoreNum">0.00</div>
+        <div class="score-sub">النسبة الموزونة</div>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <div class="bd-row">
+        <div class="bd-top"><span class="name">الثانوية</span><span id="bdThanawiyaTxt">0.0</span></div>
+        <div class="bd-bar"><div class="bd-fill c1" id="bdThanawiya"></div></div>
+      </div>
+      <div class="bd-row">
+        <div class="bd-top"><span class="name">القدرات</span><span id="bdQuduratTxt">0.0</span></div>
+        <div class="bd-bar"><div class="bd-fill c2" id="bdQudurat"></div></div>
+      </div>
+      <div class="bd-row">
+        <div class="bd-top"><span class="name">التحصيلي</span><span id="bdTahsiliTxt">0.0</span></div>
+        <div class="bd-bar"><div class="bd-fill c3" id="bdTahsili"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>فاشل وتبي تعرف موزونتك الله يعوضك خير.</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  const inputs = {
+    thanawiya: $('thanawiya'), qudurat: $('qudurat'), tahsili: $('tahsili'),
+    wThanawiya: $('wThanawiya'), wQudurat: $('wQudurat'), wTahsili: $('wTahsili')
+  };
+
+  const CIRC = 2 * Math.PI * 100; // محيط الدائرة نصف قطرها 100
+  $('progressCircle').style.strokeDasharray = CIRC;
+
+  let currentDisplayed = 0;
+
+  function animateNumber(el, to, decimals=2, duration=800){
+    const from = parseFloat(el.dataset.val || 0);
+    const start = performance.now();
+    function step(now){
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = from + (to - from) * eased;
+      el.textContent = val.toFixed(decimals);
+      el.dataset.val = val;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function update(){
+    const th = parseFloat(inputs.thanawiya.value);
+    const qu = parseFloat(inputs.qudurat.value);
+    const ta = parseFloat(inputs.tahsili.value);
+
+    let wTh = parseFloat(inputs.wThanawiya.value);
+    let wQu = parseFloat(inputs.wQudurat.value);
+    let wTa = parseFloat(inputs.wTahsili.value);
+    const wSum = wTh + wQu + wTa;
+
+    $('valThanawiya').textContent = th.toFixed(1) + '%';
+    $('valQudurat').textContent = qu.toFixed(1) + '%';
+    $('valTahsili').textContent = ta.toFixed(1) + '%';
+
+    $('wValThanawiya').textContent = wTh + '%';
+    $('wValQudurat').textContent = wQu + '%';
+    $('wValTahsili').textContent = wTa + '%';
+
+    const sumNote = $('sumNote');
+    if(wSum === 100){
+      sumNote.textContent = 'مجموع الأوزان: 100% ✓';
+      sumNote.className = 'sum-note good';
+    } else {
+      sumNote.textContent = `مجموع الأوزان: ${wSum}% — يُفضّل أن يكون المجموع 100%`;
+      sumNote.className = 'sum-note bad';
+    }
+
+    // نطبّع الأوزان دائمًا حتى لو المجموع مش 100 بالظبط
+    const norm = wSum > 0 ? wSum : 1;
+    const contribTh = (th * wTh) / norm;
+    const contribQu = (qu * wQu) / norm;
+    const contribTa = (ta * wTa) / norm;
+    const total = contribTh + contribQu + contribTa;
+
+    animateNumber($('scoreNum'), total, 2, 900);
+
+    const offset = CIRC - (Math.min(total,100) / 100) * CIRC;
+    $('progressCircle').style.strokeDashoffset = offset;
+
+    $('bdThanawiya').style.width = th + '%';
+    $('bdQudurat').style.width = qu + '%';
+    $('bdTahsili').style.width = ta + '%';
+    $('bdThanawiyaTxt').textContent = `${th.toFixed(1)} × ${wTh}%`;
+    $('bdQuduratTxt').textContent = `${qu.toFixed(1)} × ${wQu}%`;
+    $('bdTahsiliTxt').textContent = `${ta.toFixed(1)} × ${wTa}%`;
+  }
+
+  Object.values(inputs).forEach(el => el.addEventListener('input', update));
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [a,b,c] = btn.dataset.w.split(',').map(Number);
+      inputs.wThanawiya.value = a;
+      inputs.wQudurat.value = b;
+      inputs.wTahsili.value = c;
+      update();
+    });
+  });
+
+  update();
+</script>
+
+</body>
+</html>
